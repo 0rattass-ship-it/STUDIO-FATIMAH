@@ -1,0 +1,38 @@
+# Python bytecode and test/build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Local Python environments and environment variables
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Temporary Scene Recovery test projects
+/tests/scene-recovery-test-*/
+/tests/**/scene-recovery-test-*/
+
+# Blender backups and lock files
+*.blend1
+*.blend2
+*.blend@
+*.blend.lock
+
+# Windows metadata
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Generated render, video, and log output
+/output/renders/*
+!/output/renders/.gitkeep
+/output/videos/*
+!/output/videos/.gitkeep
+/logs/*
+!/logs/.gitkeep

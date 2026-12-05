@@ -1,0 +1,7 @@
+{
+  "config": "config",
+  "asset_library": "asset_library",
+  "projects": "projects",
+  "output": "output",
+  "logs": "logs"
+}

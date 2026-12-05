@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FATIMAH STUDIO 2.0 Scene Transaction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "journal_schema_version",
+    "serialization_profile",
+    "transaction_id",
+    "project_id",
+    "operation",
+    "scene_id",
+    "previous_scene_sha256",
+    "previous_version",
+    "target_scene",
+    "target_scene_bytes_b64",
+    "target_scene_sha256",
+    "snapshot_relative_path",
+    "snapshot_sha256",
+    "previous_index_sha256",
+    "target_index",
+    "target_index_sha256",
+    "record_sha256"
+  ],
+  "properties": {
+    "journal_schema_version": {
+      "type": "integer",
+      "enum": [1]
+    },
+    "serialization_profile": {
+      "type": "string",
+      "enum": ["fatimah-scene-json-v1"]
+    },
+    "transaction_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "operation": {
+      "type": "string",
+      "enum": ["create", "update", "archive", "reorder"]
+    },
+    "scene_id": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "previous_scene_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "previous_version": {
+      "type": ["string", "null"],
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "target_scene": {
+      "type": ["object", "null"]
+    },
+    "target_scene_bytes_b64": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    },
+    "target_scene_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "snapshot_relative_path": {
+      "type": ["string", "null"],
+      "pattern": "^scenes/[0-9a-f-]+/versions/(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.json$"
+    },
+    "snapshot_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "previous_index_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "target_index": {
+      "type": "object"
+    },
+    "target_index_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
